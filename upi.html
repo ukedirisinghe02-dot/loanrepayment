@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPI Payment</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #fff; margin: 0; padding: 0; }
+    .container { max-width: 400px; margin: auto; padding: 20px; }
+    .amount-box { background: orange; padding: 15px; text-align: center; font-size: 20px; color: white; border-radius: 5px; margin-bottom: 15px; }
+    .upi-box { background: #fff3e0; padding: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 15px; }
+    button.copy-btn { background: orange; border: none; color: white; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+    .pay-buttons img { height: 35px; margin: 10px; cursor: pointer; }
+    input { width: 100%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button.submit-btn { background: orange; color: white; border: none; padding: 10px; width: 100%; margin-top: 10px; cursor: pointer; font-size: 16px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>UPI Information</h2>
+    <div class="amount-box">₹ 3798.00</div>
+
+    <p>1. Copy UPI Information.</p>
+    <div class="upi-box">
+        <span id="upiId">shamdaniel63840@upi</span>
+        <button class="copy-btn" onclick="copyUPI()">COPY</button>
+    </div>
+
+    <p>2. Transfer the amount by UPI ID transfer, NOT mobile number.</p>
+    <div class="pay-buttons">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/PhonePe_Logo.svg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/UPI-Logo-vector.svg">
+    </div>
+
+    <p>3. Enter Ref No. to complete the payment.</p>
+    <input type="text" id="refNo" placeholder="Enter 12-digit Ref No.">
+    <button class="submit-btn" onclick="submitRef()">Submit</button>
+</div>
+
+<script>
+function copyUPI() {
+    const upiId = document.getElementById("upiId").innerText;
+    navigator.clipboard.writeText(upiId).then(() => {
+        alert("UPI ID copied: " + upiId);
+    });
+}
+
+function submitRef() {
+    const ref = document.getElementById("refNo").value;
+    if(ref.length === 12) {
+        alert("Ref No. submitted: " + ref);
+    } else {
+        alert("Please enter a valid 12-digit Ref No.");
+    }
+}
+</script>
+
+</body>
+</html>
